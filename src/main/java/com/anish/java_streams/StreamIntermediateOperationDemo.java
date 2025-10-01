@@ -32,5 +32,9 @@ public class StreamIntermediateOperationDemo {
         // 6. Skip (skip from begin)
         Stream<Integer> skippedStream = Stream.iterate(1, x->x+1).skip(10).limit(20);
         System.out.println(skippedStream.toList());
+
+        // 7. Peek (performs action on each element as it's consumed.
+        Stream.iterate(1, x->x+1).skip(10).limit(5).peek(System.out::println); // won't perform any-thing
+        System.out.println(Stream.iterate(1, x->x+1).skip(10).limit(5).peek(System.out::println).count());
     }
 }

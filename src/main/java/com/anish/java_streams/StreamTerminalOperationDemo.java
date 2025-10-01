@@ -1,11 +1,9 @@
 package com.anish.java_streams;
 
 import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class StreamTerminalOperationDemo {
     public static void main(String[] args) {
@@ -43,6 +41,13 @@ public class StreamTerminalOperationDemo {
         System.out.println(list.stream().findFirst());
         System.out.println(list.stream().findAny().get());
 
+        // 7. toArray()
+        System.out.println(Arrays.toString(Stream.of(1, 2, 3, 4).toArray()));
+
+        // 8. min / max
+        System.out.println("min : " + Stream.of(1, 2, 3, 4, 5).min(Comparator.naturalOrder()));
+        System.out.println("max : " + Stream.of(1, 2, 3, 4, 5).max(Comparator.naturalOrder()));
+
         // ----- Examples ----- //
         // list of names having length > 3
         List<String> names = Arrays.asList("Ana", "Alice", "Bob", "Charlie", "David", "Ema", "Francis");
@@ -65,6 +70,5 @@ public class StreamTerminalOperationDemo {
 
         // count the total occurrence of a character in list of names
         System.out.println(names.stream().map(name -> name.chars().filter(ch -> ch == 'a' || ch == 'A').count()).reduce((x, y) -> x+y));
-
     }
 }
